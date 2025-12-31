@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- EXTERNAL LIBRARIES -->
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gideon+Roman&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=add" />
+    <style>
+
+        body{
+            background-color:rgb(30, 0, 77) ;
+            font-family: "Gideon Roman", serif;
+           }
+
+        .task{
+            display: flex;
+            background-color: white;
+            padding: 4px;
+            border-bottom: solid 1px black;
+            transition: box-shadow 0.2s;
+        }
+
+        .done{
+            background-color:rgb(158, 253, 160) ;
+        }
+        .task:hover{
+            box-shadow: 0px 3px 15px;
+        }
+        .tasks-table {
+            background-color: rgb(239, 239, 239);
+            margin-top: 130px;
+            width: 60%;
+        }
+
+        button{
+            border: none;
+            font-size: 20px;
+            box-shadow: 0px 3px 5px rgba(168, 168, 168, 0.30);
+            line-height: 0;
+        }
+        button.circular{
+            width: 40px;
+            height: 40px;
+            border-radius: 50%
+        }
+    </style>
+</head>
+<body>
+    <div style="direction: rtl;">
+        <!-- Center div --> 
+        <div style="display: flex; justify-content: center;align-items: center;">
+            
+            <!-- TASKS TABLE -->
+            <div class="tasks-table" >
+                <!-- HEADER -->
+                <div style="width: 100%; text-align: center;background-color: rgb(92, 52, 155); padding-top: 8px ; padding-bottom: 8px;">
+                    <h1 style="display: inline;">MY TASKS</h1>
+
+                    <button id="add-button" class = "circular" style="float: right; background-color: white;margin: right 10px; ;">
+                        <span  class ="material-symbols-outlined">
+                            add
+                            </span>
+                    </button>
+                </div>
+                <!-- //HEADER //-->
+
+                <!-- Tasks -->
+                <div id="tasks" style="padding: 20px;">
+                    <!-- task -->
+                     <div class="task">
+                        <!-- TASK INFO -->
+                         <div style="width: 70%;">
+                            <h2>READ A BOOK</h2>
+
+                            <div>
+                                <span>
+                                    <img src="photo/calendar.png">
+                                </span>
+                                <span>
+                                    10/10/2025
+                                </span>
+                            </div>
+                         </div>
+                         <!-- //TASK INFO // -->
+                           <!-- TASK ACTION -->
+                         <div style="display: flex; justify-content: space-between;align-items: center;width: 20%; color: white;">
+                            <button class="circular" style="background-color: rgb(114, 0, 0);color: white;">
+                                <span>
+                                    <img src="photo/delete.png" >
+                                    </span>
+                            </button>
+                            <button class="circular " style="background-color: rgb(0, 150, 30);color: white;">
+                                <span>
+                                <img src="photo/check.png">
+                                </span>
+                            </button>
+                            <button class="circular" style="background-color: rgb(0, 16, 197);color: white;">
+                                <span>
+                                <img src="photo/edit.png">
+                                </span>
+                            </button>
+                         </div>
+                         <!-- //TASK ACTION // -->
+                     </div>
+                    <!-- //task// -->
+                </div>
+                <!--// Tasks// -->
+            </div>
+            
+            <!-- //TASKS TABLE //-->
+        </div>
+        <!-- //Center div //-->
+    </div>
+</body>
+<script>
+    let tasks = [
+        {
+            "title": "READ A BOOK",
+            "date": "10/10/2025",
+            "isCompleted": false
+        },        {
+            "title": "WRITE A BOOK",
+            "date": "10/10/2025",
+            "isCompleted": true
+        },
+        {
+            "title": "WATCH A MOVIE",
+            "date": "10/10/2025",
+            "isCompleted": false
+        }
+    ]
+
+        function GettasksFromStorage(){
+                let retrievedTasks = JSON.parse(localStorage.getItem("tasks")) 
+                tasks = retrievedTasks ?? []
+        }
+
+        GettasksFromStorage();
+        
+    function fillTasksonThePage(){
+         document.getElementById("tasks").innerHTML = "";
+         let index = 0
+    for(task of tasks){
+        let content =  
+        `<div class="task ${task.isCompleted ? "done" : ""}">
+                        <!-- TASK INFO -->
+                         <div style="width: 70%;">
+                            <h2>${task.title}</h2>
+
+                            <div>
+                                <span>
+                                    <img src="photo/calendar.png">
+                                </span>
+                                <span>
+                                    ${task.date}
+                                </span>
+                            </div>
+                         </div>
+                         <!-- //TASK INFO // -->
+                           <!-- TASK ACTION -->
+                         <div style="display: flex; justify-content: space-between;align-items: center;width: 20%; color: white;">
+                            <button onClick="DeleteTask(${index})" class="circular" style="background-color: rgb(114, 0, 0);color: white;">
+                                <span>
+                                    <img src="photo/delete.png" >
+                                    </span>
+                            </button>
+                            ${task.isCompleted ? `<button onClick="ToggelTaskCompletion(${index})" class="circular " style="background-color: rgb(118, 0, 101);color: white;">
+                                <span>
+                                <img src="photo/cancel.png">
+                                </span>
+                            </button>` 
+                            :
+                            `<button onClick="ToggelTaskCompletion(${index})" class="circular " style="background-color: rgb(0, 150, 30);color: white;">
+                                <span>
+                                <img src="photo/check.png">
+                                </span>
+                            </button>
+                            `}
+                            
+                            <button onClick="EditTask(${index})" class="circular" style="background-color: rgb(0, 16, 197);color: white;">
+                                <span>
+                                <img src="photo/edit.png">
+                                </span>
+                            </button>
+                         </div>
+                         <!-- //TASK ACTION // -->
+                     </div>
+                     `
+                     document.getElementById("tasks").innerHTML += content;
+                     index++;
+                    }   
+    }
+
+    fillTasksonThePage();
+   
+    
+                     document.getElementById("add-button").addEventListener("click",function(){
+                         let now = new Date();
+                        let date = now.getDate() + "/" + (now.getMonth() + 1) + "/" + now.getFullYear()
+                        let TaskName = prompt("Please Add Task Name")
+                        let TaskObject = {
+                            "title": TaskName,
+                            "date": "10/10/2025",
+                            "isCompleted": false
+                        }
+                        tasks.push(TaskObject)
+                        StoreTask()
+                        fillTasksonThePage();
+                     })
+
+
+                     function DeleteTask(index){
+                        let task = tasks[index];
+                        let isConfirmed = confirm("ARE YOU SURE YOU WANT TO DELETE THIS TASK"  +  task.title + "?")
+                        if(isConfirmed){
+                            tasks.splice(index,1);
+                            StoreTask()
+                            fillTasksonThePage();
+                        }
+                     }
+
+                     function ToggelTaskCompletion(index){
+                        let task = tasks[index];
+                       task.isCompleted = !task.isCompleted;
+                       StoreTask()
+                        fillTasksonThePage();
+
+                     }
+                     function EditTask(index){
+                         let task = tasks[index];
+                        let NewTaskName = prompt("Please Enter New Task Name",tasks[index].title)
+                        task.title = NewTaskName;
+                        StoreTask()
+                        fillTasksonThePage();
+                     }
+
+                     //=========== Storage function ==========//
+    
+                     function StoreTask(){
+                        localStorage.setItem("tasks",JSON.stringify(tasks))
+                     }
+</script>
+</html>
